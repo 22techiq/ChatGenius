@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="ChatGenius by McOwino — AI-powered customer support, live human chat and support tickets for growing businesses.">
+  <meta property="og:title" content="ChatGenius by McOwino"><meta property="og:description" content="AI customer support, human-agent inbox and ticketing in one workspace.">
+  <title>ChatGenius by McOwino</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">C</span><span>ChatGenius<small>BY MCOWINO</small></span></div>
+      <nav id="nav">
+        <button class="nav active" data-page="overview">◫ <span>Overview</span></button>
+        <button class="nav" data-page="assistant">✧ <span>AI Assistant</span></button>
+        <button class="nav" data-page="knowledge">▤ <span>Knowledge Base</span></button>
+        <button class="nav" data-page="tickets">▣ <span>Support Tickets</span></button>
+        <button class="nav" data-page="widget">⌘ <span>Website Widget</span></button>
+        <button class="nav" data-page="billing">◇ <span>Subscription</span></button>
+      </nav>
+      <div class="side-bottom"><span class="status-dot"></span> Secure workspace <small>© McOwino</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">CUSTOMER EXPERIENCE PLATFORM</span><h1 id="page-title">Overview</h1></div><div class="user-area"><span id="account-label">Not signed in</span><button id="logout" class="ghost hidden">Sign out</button></div></header>
+      <section id="auth-panel" class="auth-wrap">
+        <div class="auth-card"><div class="eyebrow">WELCOME TO CHATGENIUS</div><h2>Support that feels<br><em>effortless.</em></h2><p>Sign in to manage your AI assistant, conversations and support tickets.</p>
+          <div class="tabs"><button id="login-tab" class="tab active">Sign in</button><button id="register-tab" class="tab">Create account</button></div>
+          <form id="auth-form"><label>Business name <input id="business" autocomplete="organization" placeholder="Your business" required></label><label>Email address <input id="email" type="email" autocomplete="email" placeholder="you@company.com" required></label><label>Password <input id="password" type="password" autocomplete="current-password" minlength="10" placeholder="At least 10 characters" required></label><button class="primary full" type="submit" id="auth-submit">Sign in securely</button></form><p class="muted tiny" id="auth-message">Your workspace is protected by server-side API controls.</p>
+        </div>
+      </section>
+      <section id="app-panel" class="hidden">
+        <div id="notice" class="notice hidden"></div>
+        <div id="page-overview" class="page"><div class="welcome"><div><div class="eyebrow">YOUR SUPPORT COMMAND CENTRE</div><h2>Make every conversation<br><em>count.</em></h2><p>Bring AI assistance and human support together in one workspace.</p></div><div class="orb">✧</div></div><div class="stats"><article><span>Knowledge articles</span><b id="stat-knowledge">—</b><small>Available to your assistant</small></article><article><span>Open tickets</span><b id="stat-tickets">—</b><small>Awaiting support</small></article><article><span>Workspace</span><b class="good">Active</b><small>Connected to your backend</small></article></div><div class="panel"><h3>Get started</h3><div class="steps"><div><b>01</b><strong>Add knowledge</strong><p>Teach your assistant about products, services and policies.</p></div><div><b>02</b><strong>Install the widget</strong><p>Add the support launcher to your website.</p></div><div><b>03</b><strong>Handle tickets</strong><p>Review customer requests and follow up.</p></div></div></div></div>
+        <div id="page-assistant" class="page hidden"><div class="panel"><h3>AI Assistant</h3><p class="muted">Ask your configured assistant a question. Responses use your business knowledge when available.</p><div id="chat-log" class="chat-log"><div class="bubble bot">Hello! I’m your ChatGenius assistant. Ask me a question to test your setup.</div></div><form id="chat-form" class="composer"><input id="chat-input" placeholder="Type a message..." required><button class="primary">Send</button></form></div></div>
+        <div id="page-knowledge" class="page hidden"><div class="panel"><h3>Knowledge Base</h3><p class="muted">Add information your AI assistant can use when responding.</p><form id="knowledge-form" class="stack"><label>Article title<input id="kb-title" required maxlength="160" placeholder="e.g. Return policy"></label><label>Content<textarea id="kb-content" required rows="5" placeholder="Write the answer or business information..."></textarea></label><button class="primary">Save knowledge article</button></form><div id="knowledge-list" class="item-list"></div></div></div>
+        <div id="page-tickets" class="page hidden"><div class="panel"><h3>Support Tickets</h3><p class="muted">Customer tickets submitted through your support channels.</p><div id="ticket-list" class="item-list"><p class="muted">Loading tickets…</p></div></div></div>
+        <div id="page-widget" class="page hidden"><div class="panel"><h3>Website Widget</h3><p class="muted">Paste this snippet before the closing <code>&lt;/body&gt;</code> tag on your website. It calls your Vercel API; your Apps Script URL is never exposed.</p><pre id="widget-code"></pre><button class="secondary" id="copy-widget">Copy installation code</button></div></div>
+        <div id="page-billing" class="page hidden"><div class="panel"><h3>Subscription</h3><p class="muted">Subscription checkout is not activated in this starter package. Connect and verify your IntaSend merchant credentials and webhook configuration before accepting payments.</p><div class="plan"><div><span class="eyebrow">CHATGENIUS WORKSPACE</span><h2>Global SaaS plan</h2><p>AI support · Website widget · Ticket management</p></div><span class="pill">Billing setup required</span></div></div></div>
+      </section>
+    </main>
+  </div>
+  <script src="/assets/app.js" defer></script>
+</body></html>

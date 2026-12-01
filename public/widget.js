@@ -1,0 +1,14 @@
+(function(){
+  const s=document.currentScript;if(!s)return;
+  const businessId=s.dataset.business||'';const api=s.dataset.api||'/api/gateway';if(!businessId||!api)return;
+  const root=document.createElement('div');root.style.cssText='position:fixed;right:20px;bottom:20px;z-index:2147483000;font-family:Arial,sans-serif';
+  const btn=document.createElement('button');btn.textContent='Chat with us';btn.style.cssText='background:#d9ad5a;color:#172235;border:0;border-radius:30px;padding:14px 20px;font-weight:bold;box-shadow:0 8px 30px #0004;cursor:pointer';
+  const box=document.createElement('div');box.style.cssText='display:none;width:min(340px,calc(100vw - 32px));height:420px;background:#101d30;border:1px solid #34445d;border-radius:15px;margin-bottom:10px;overflow:hidden;color:#fff;box-shadow:0 12px 40px #0006';
+  const head=document.createElement('div');head.textContent='ChatGenius Support';head.style.cssText='padding:15px;background:#1a2b43;font-weight:bold';
+  const log=document.createElement('div');log.style.cssText='height:300px;overflow:auto;padding:12px;font-size:13px;line-height:1.5';
+  const form=document.createElement('form');form.style.cssText='display:flex;padding:10px;gap:6px';const input=document.createElement('input');input.placeholder='Write a message…';input.required=true;input.style.cssText='min-width:0;flex:1;padding:10px;border-radius:8px;border:1px solid #40516b';const send=document.createElement('button');send.textContent='Send';send.style.cssText='border:0;border-radius:8px;padding:0 12px;background:#d9ad5a;font-weight:bold';form.append(input,send);box.append(head,log,form);root.append(box,btn);document.body.append(root);
+  let conversationId='';let visitorId=sessionStorage.getItem('cg_visitor');if(!visitorId){visitorId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());sessionStorage.setItem('cg_visitor',visitorId);}
+  function line(t){const p=document.createElement('p');p.textContent=t;p.style.cssText='background:#1d3049;padding:9px 11px;border-radius:9px;white-space:pre-wrap';log.append(p);log.scrollTop=log.scrollHeight;}
+  line('Hello! How can we help you today?');btn.onclick=()=>{box.style.display=box.style.display==='none'?'block':'none';};
+  form.onsubmit=async e=>{e.preventDefault();const message=input.value.trim();if(!message)return;line('You: '+message);input.value='';send.disabled=true;try{const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'widget.chat',businessId,visitorId,conversationId,message,origin:location.origin})});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Please try again');conversationId=d.conversationId||conversationId;line('Support: '+(d.reply||'Thank you. A support agent will follow up.'));}catch(err){line('Unable to send right now. Please try again shortly.');}finally{send.disabled=false;}};
+})();
